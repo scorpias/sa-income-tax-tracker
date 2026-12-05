@@ -1,0 +1,29 @@
+# South African Income Tax Tracker
+
+A small, installable web app for recording monthly US-dollar income, rand conversion rates, BEN and forex fees, deductible business expenses, and provisional tax estimates.
+
+## Supabase sync setup
+
+1. Create or choose a Supabase project.
+2. Open the SQL Editor and run [`supabase-setup.sql`](./supabase-setup.sql).
+3. In the app's **Sync across devices** panel, enter the project URL and publishable key.
+4. Create a sync account and confirm the email if Supabase email confirmation is enabled.
+5. Sign in with the same account on each device. Existing local entries are merged by month; the local copy wins when both devices have an entry for the same month.
+
+Use only the project URL and publishable (anon) key. Do not put a service-role key in the browser. The included table has row-level security enabled and gives each authenticated user access only to their own payload. Supabase credentials are saved in that browser's local storage and must be entered once on each device.
+
+## Install on iPhone
+
+Open the published app in Safari, tap **Share**, then **Add to Home Screen**. Sign in to Supabase to sync between devices. The app shell is cached for offline use; Supabase sync requires a network connection.
+
+## Publishing
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the repository root to GitHub Pages on every push to `main`. Enable Pages with **GitHub Actions** as the build and deployment source in the repository settings.
+
+## Data and calculations
+
+- Monthly records are saved locally as you type. When Supabase is configured and signed in, changes sync after a short pause.
+- CSV export includes the USD amount, monthly rate, gross income, each expense subtotal, total expenses, and fee estimates. JSON backup includes the local records and draft.
+- The expense categories are Rent, Electricity, Internet, and Other. The total updates the monthly record and projected taxable income.
+- The gross-income estimate is USD multiplied by the entered ZAR-per-USD rate. BEN and forex charges are estimates based on the fee information supplied by the user.
+- Tax estimates use the built-in SARS individual rates for the selected year, assume the under-65 primary rebate, and annualise the average of recorded months. Treat them as planning estimates, not IRP6 submissions.
