@@ -24,6 +24,6 @@ The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the reposit
 
 - Monthly records are saved locally as you type. When Supabase is configured and signed in, changes sync after a short pause.
 - CSV export includes the USD amount, monthly rate, gross income, each expense subtotal, total expenses, and Capitec fee estimates. JSON backup includes the local records and draft.
-- The expense categories are Rent, Electricity, Internet, and Other. The projected tax estimate deducts annualised business claims and other annual deductions from annualised gross income. Avoid entering the same deduction twice.
+- The expense categories are Rent, Electricity, Internet, and Other. The projected tax estimate deducts annualised business claims, bank fees and other annual deductions from annualised gross income. Avoid entering the same deduction twice.
 - The gross-income estimate is USD multiplied by the entered ZAR-per-USD rate. Capitec incoming payment charges default to R100 per international payment, the Main Account fee defaults to R7.50 per month, and any additional/intermediary receiving fee is separately editable. Fee defaults follow Capitec's live fees page; the exchange rate is entered per payment.
 - Tax estimates use the built-in SARS individual rates for the selected year, apply the under-65 primary rebate, and annualise gross income and business claims from the average of recorded months. Treat them as planning estimates, not IRP6 submissions.
