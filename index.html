@@ -38,7 +38,7 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return applyCa
 let data=load(),cloudClient=null,cloudUser=null,cloudMessage='',cloudTimer=null,applyingCloud=false,currentMonthlyTaxReserve=0,currentMonthlyTaxSaving=0;
 const SUPABASE_AUTH_RETURN_URL='https://scorpias.github.io/sa-income-tax-tracker/';
 function persist(skipCloud=false){localStorage.setItem(KEY,JSON.stringify(data));if(!skipCloud&&!applyingCloud&&cloudUser)queueCloudSave()}
-function money(n){return new Intl.NumberFormat('en-ZA',{style:'currency',currency:'ZAR',maximumFractionDigits:0}).format(Number(n)||0)}
+function money(n){return 'R '+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0).replace(/,/g,' ')}
 function fmt(n,d=2){return new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(n)||0).replace(/,/g,' ')}
 function yearStart(){return Number($('taxYear').value)-1}
 function inYear(e){return e.month>=`${yearStart()}-03`&&e.month<=`${yearStart()+1}-02`}
