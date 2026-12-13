@@ -1,6 +1,6 @@
 # South African Income Tax Tracker
 
-A small, installable web app for recording monthly US-dollar income, rand conversion rates, BEN and forex fees, deductible business expenses, and provisional tax estimates.
+A small, installable web app for recording monthly US-dollar income, rand conversion rates, Capitec incoming payment and account fees, deductible business expenses, and provisional tax estimates.
 
 ## Supabase sync setup
 
@@ -23,7 +23,7 @@ The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the reposit
 ## Data and calculations
 
 - Monthly records are saved locally as you type. When Supabase is configured and signed in, changes sync after a short pause.
-- CSV export includes the USD amount, monthly rate, gross income, each expense subtotal, total expenses, and fee estimates. JSON backup includes the local records and draft.
+- CSV export includes the USD amount, monthly rate, gross income, each expense subtotal, total expenses, and Capitec fee estimates. JSON backup includes the local records and draft.
 - The expense categories are Rent, Electricity, Internet, and Other. The total updates the monthly record and projected taxable income.
-- The gross-income estimate is USD multiplied by the entered ZAR-per-USD rate. BEN and forex charges are estimates based on the fee information supplied by the user.
+- The gross-income estimate is USD multiplied by the entered ZAR-per-USD rate. Capitec incoming payment charges default to R100 per international payment, the Main Account fee defaults to R7.50 per month, and any additional/intermediary receiving fee is separately editable. Fee defaults follow Capitec's live fees page; the exchange rate is entered per payment.
 - Tax estimates use the built-in SARS individual rates for the selected year, assume the under-65 primary rebate, and annualise the average of recorded months. Treat them as planning estimates, not IRP6 submissions.
